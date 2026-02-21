@@ -4,10 +4,23 @@ from sqlalchemy import func
 from typing import List, Optional
 from datetime import datetime
 from database import SessionLocal, engine, Base, TransactionDB
+from fastapi.middleware.cors import CORSMiddleware
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
+
+origins = [
+    "http://localhost:5173", 
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"], 
+    allow_headers=["*"], 
+)
 
 API_KEY = "your-super-secret-key"
 
